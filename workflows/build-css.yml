@@ -1,0 +1,63 @@
+name: Build, Optimize with Classpresso, and Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  Build Tailwind CSS:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Tailwind CSS
+        run: npx tailwindcss -i ./src/input.css -o ./dist/output.css
+
+      - name: Commit and push
+        run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add dist/output.css
+          git commit -m "Build CSS" || echo "No changes to commit"
+          git push || echo "Nothing to push"
+
+  Build Webpage and Deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - run: npm install
+
+      # Build your static site
+      - name: Copy pages to public "dist" folder
+        uses: canastro/copy-file-action@master
+        with:
+          source: pages/.
+          target: dist/
+          flags: '-r'
+
+      - name: Ensure writable dist
+        run: sudo chown -R $USER:$USER dist
+
+      # Optimize classes in built HTML and CSS
+      - name: Optimize HTML with Classpresso
+        run: npx classpresso optimize --dir dist
+
+      # Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          user_name: 'GitHub-Actions Deploy [bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
