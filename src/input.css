@@ -12,13 +12,13 @@
   --color-dark-coffee-600: #b1731b;
   --color-dark-coffee-700: #855614;
   --color-dark-coffee-800: #59390d;
-  --color-dark-coffee-900: #2c1d07;
+  --color-dark-coffee-900: #2c1d07; // main colour for ts
   --color-dark-coffee-950: #1f1405;
   
   --color-soft-fawn-50: #faf4ea;
   --color-soft-fawn-100: #f5e9d6;
   --color-soft-fawn-200: #ecd2ac;
-  --color-soft-fawn-300: #e2bc83;
+  --color-soft-fawn-300: #e2bc83; // main colour for ts pt 2
   --color-soft-fawn-400: #d8a65a;
   --color-soft-fawn-500: #cf8f30;
   --color-soft-fawn-600: #a57327;
@@ -33,7 +33,7 @@
   --color-olive-wood-300: #c9bc9c;
   --color-olive-wood-400: #b7a67b;
   --color-olive-wood-500: #a4905b;
-  --color-olive-wood-600: #847348;
+  --color-olive-wood-600: #847348; // main colour for ts pt 3
   --color-olive-wood-700: #635636;
   --color-olive-wood-800: #423924;
   --color-olive-wood-900: #211d12;
@@ -46,7 +46,7 @@
   --color-olive-bark-400: #bba377;
   --color-olive-bark-500: #aa8c55;
   --color-olive-bark-600: #887044;
-  --color-olive-bark-700: #665433;
+  --color-olive-bark-700: #665433; // main colour for ts pt 4
   --color-olive-bark-800: #443822;
   --color-olive-bark-900: #221c11;
   --color-olive-bark-950: #18140c;
