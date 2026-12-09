@@ -7,11 +7,10 @@
   <link rel="stylesheet" href="./dist/output.css">
   <title>pouchPal</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
   <div class="main">
-    <div class="header flex items-center justify-between">
+    <div class="flex gap-20 px-20 items-center border-b bg-theme-bg justify-between">
       <div class="heading">
         <h1>PouchPal</h1>
       </div>
@@ -29,8 +28,24 @@
     </div>
     <div class="info">
       <h1>XP Bar</h1>
-      <div class="XPBar">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAXSkJhJ7BaA8V20y3r4z5gokPcXLSoKbSDjqCwN4kkw&s=10">
+      <div class="w-full max-w-xl mx-auto mt-4 flex flex-wrap justify-center gap-3">
+        
+        
+<!-- Gauge Component -->
+<div class="relative size-40">
+  <svg class="rotate-180 size-full" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background Circle (Gauge) -->
+    <circle cx="18" cy="18" r="16" fill="none" class="stroke-current text-green-200 dark:text-green-700" stroke-width="1" stroke-dasharray="50 100" stroke-linecap="round"></circle>
+    <!-- Gauge Progress -->
+    <circle cx="18" cy="18" r="16" fill="none" class="stroke-current text-green-500 dark:text-green-500" stroke-width="2" stroke-dasharray="40 100" stroke-linecap="round"></circle>
+  </svg>
+  <!-- Value Text -->
+  <div class="absolute top-1/2 inset-s-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+    <span class="text-4xl font-bold text-green-600 dark:text-green-500">35</span>
+    <span class="text-green-600 dark:text-green-500 block">Score</span>
+  </div>
+</div>
+<!-- End Gauge Component -->
       </div>
       <div class="character">
         <h1>Pet screen</h1>
