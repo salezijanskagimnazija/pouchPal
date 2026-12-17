@@ -1,63 +1,44 @@
-name: Build, Optimize with Classpresso, and Deploy
+name: Build and deploy to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  Build Tailwind CSS:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build Tailwind CSS
-        run: npx tailwindcss -i ./src/input.css -o ./dist/output.css
-
-      - name: Commit and push
-        run: |
-          git config user.email "action@github.com"
-          git config user.name "GitHub Action"
-          git add dist/output.css
-          git commit -m "Build CSS" || echo "No changes to commit"
-          git push || echo "Nothing to push"
-
-  Build Webpage and Deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
+          cache: npm
 
       - run: npm install
 
-      # Build your static site
-      - name: Copy pages to public "dist" folder
-        uses: canastro/copy-file-action@master
+      - name: Build site (copy pages, compile Tailwind, optimize)
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4
         with:
-          source: pages/.
-          target: dist/
-          flags: '-r'
+          path: dist
 
-      - name: Ensure writable dist
-        run: sudo chown -R $USER:$USER dist
-
-      # Optimize classes in built HTML and CSS
-      - name: Optimize HTML with Classpresso
-        run: npx classpresso optimize --dir dist
-
-      # Deploy to GitHub Pages
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          user_name: 'GitHub-Actions Deploy [bot]'
-          user_email: 'github-actions[bot]@users.noreply.github.com'
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
